@@ -1,5 +1,3 @@
-Please visit Zimbra Selenium wiki at https://wiki.zimbra.com/wiki/Testing:_Selenium:_Running_ZimbraSelenium.
-
 # General Information
 
 zm-selenium is the automation test harness for verifying the browser based Zimbra clients.
@@ -428,3 +426,5 @@ Create directories like above path. Search cacerts from your Java installed dire
 Please add following line in your bash_profile to resolve it:
 
 	export JAVA_TOOL_OPTIONS="-Dapple.awt.UIElement=true"
+
+Please visit Zimbra Selenium wiki at https://wiki.zimbra.com/wiki/Testing:_Selenium:_Running_ZimbraSelenium.
