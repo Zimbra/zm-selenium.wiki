@@ -14,8 +14,6 @@ zm-selenium is the automation test harness for verifying the browser based Zimbr
 
 The zm-selenium project depends on the following Zimbra projects:
 
-	zimbra-package-stub
-	zm-zcs
 	zm-mailbox
 	zm-web-client
 	zm-ajax
@@ -24,8 +22,6 @@ The zm-selenium project depends on the following Zimbra projects:
 Clone these projects from GitHub in C:/zimbra/ directory, for e.g:
 
 	cd C:/zimbra/
-	git clone https://github.com/Zimbra/zimbra-package-stub.git
-	git clone https://github.com/Zimbra/zm-zcs.git
 	git clone https://github.com/Zimbra/zm-mailbox.git
 	git clone https://github.com/Zimbra/zm-web-client.git
 	git clone https://github.com/Zimbra/zm-ajax.git
@@ -61,7 +57,7 @@ Use the following steps to build the code:
 - Expand the zm-selenium project
 - Select build.xml, right click, select "Run As"->"Ant Build"
 - It will create 3 jars at ..\zm-selenium\build\dist\lib:
-coverage.jar, resources.jar and zimbraselenium.jar
+coverage.jar, resources.jar and ZimbraSelenium.jar
 
 The output in the console will look like:
 
@@ -69,7 +65,7 @@ The output in the console will look like:
 	     [echo] Compiling framework...
 	    [javac] Compiling 1728 source files to C:\zimbra\zm-selenium\build\classes
 	jar:
-	      [jar] Building jar: C:\zimbra\zm-selenium\build\dist\lib\zimbraselenium.jar
+	      [jar] Building jar: C:\zimbra\zm-selenium\build\dist\lib\ZimbraSelenium.jar
 	BUILD SUCCESSFUL
 	Total time: 27 seconds
 
@@ -97,7 +93,7 @@ You can also run selenium tests using Java target for e.g. create java run using
 
 	Project: zm-selenium
 	Main class: com.zimbra.qa.selenium.framework.core.ExecuteHarnessMain
-	Program arguments: -j C:\opt\qa\JUDASPRIEST\zm-selenium\build\dist\lib\zimbraselenium.jar -p com.zimbra.qa.selenium.projects.ajax.tests -g always,sanity -l conf/log4j.properties
+	Program arguments: -j C:\zimbra\zm-selenium\build\dist\lib\ZimbraSelenium.jar -p com.zimbra.qa.selenium.projects.ajax.tests -g always,sanity -l conf/log4j.properties
 
 The zm-selenium source tree includes a build.xml file that has targets to execute the test suite.
 
@@ -110,11 +106,12 @@ The zm-selenium source tree includes a build.xml file that has targets to execut
 Here is an example build.xml "Run-ExecuteHarnessMain" configuration, which runs the "sanity" and "smoke" mail compose test cases for Zimbra Ajax client suite.
 
 	<target name="Run-ExecuteHarnessMain" depends="jar" description="Run all tests per specified arguments">
-		<property name="jarfile" value="${dist.lib.dir}/zimbraselenium.jar"/>
+		<property name="jarfile" value="${dist.lib.dir}/ZimbraSelenium.jar"/>
 		<property name="pattern" value="ajax.test.mail.compose"/>
 		<property name="groups" value="always,sanity,smoke"/>
 		<echo>Executing ...</echo>
 		<java classname="framework.core.ExecuteHarnessMain" classpathref="class.path" fork="true" failonerror="true">
+			<classpath refid="build.dist.lib.classpath"/>
 			<arg line="-j '${jarfile}' -p ${pattern} -g ${groups} -l conf/log4j.properties"/>
 		</java>
 	</target>
@@ -122,7 +119,7 @@ Here is an example build.xml "Run-ExecuteHarnessMain" configuration, which runs 
 Notes:
 
 - "always" must be included in the "groups" property
-- "zimbraselenium.jar" must be specified as the "jarfile" property
+- "ZimbraSelenium.jar" must be specified as the "jarfile" property
 
 ### Running from Eclipse (Dev Environment)
 
@@ -137,7 +134,7 @@ Modify the zm-selenium/conf/config.properties
 Zimbra Server -- Define the Zimbra server against which you want to run your tests:
 
 	server.scheme=https
-	server.host=pnq-zqa010.lab.zimbra.com (or host.local using localhost)
+	server.host=machine.eng.lab.com (or host.local using localhost)
 
 Port:
 
@@ -199,9 +196,9 @@ Another example for mail compose:
 
 	ant Run-ExecuteHarnessMain -Dpattern com.zimbra.qa.selenium.projects.ajax.tests.mail.compose -Dgroups always,L0
 
-To get a count/preview of the tests that are going to be executed, use Sum-ExecuteHarnessMain:
+To get a count/preview of the tests that are going to be executed, use Count-ExecuteHarnessMain:
 
-	C:\> ant Sum-ExecuteHarnessMain -Dpattern ajax.tests.conversation.quickreply -Dgroups always,smoke
+	C:\> ant Count-ExecuteHarnessMain -Dpattern ajax.tests.conversation.quickreply -Dgroups always,smoke
 
 	*****
 	1: Quick Reply (Forward) a conversation (1 message, 1 recipient)
@@ -277,26 +274,28 @@ Install STAF on both the client and server.  And configure security level 5 for 
 
 - Open zm-selenium/build.xml
 - Open the "outline view", if not already open. Window -> Show View -> Outline
-- Locate the "staf-jar" target
-- Right-click on "staf-jar" in the Outline, and select "Run"
-- The jar file should be built (zm-selenium/build/dist/lib/zimbrastaf.jar)
+- Locate the "selenium-staf-package" target
+- Right-click on "selenium-staf-package" in the Outline, and select "Run"
+- The jar file should be built (zm-selenium/build/dist/lib/ZimbraSeleniumSTAF.jar)
 
-	jar-staf-selenium:
-	     [copy] Copying 697 files to C:\zimbra\zm-selenium\build\staf\selenium\STAF-INF\classes
-	     [copy] Copied 171 empty directories to 1 empty directory under C:\zimbra\zm-selenium\build\staf\selenium\STAF-INF\classes
-	     [copy] Copying 23 files to C:\zimbra\zm-selenium\build\staf\selenium\STAF-INF\jars
-	      [jar] Building jar: C:\zimbra\zm-selenium\build\dist\lib\zimbrastaf.jar
-	jar-staf:
+	selenium-staf-package:
+	[echo] Creating selenium-staf package tgz contents...
+	[copy] Copying 1 file to C:\git\zm-selenium\build\dist\ZimbraSeleniumSTAF\jars
+	[copy] Copying 1 file to C:\git\zm-selenium\build\dist\ZimbraSeleniumSTAF\jars
+	[copy] Copying 17 files to C:\git\zm-selenium\build\dist\ZimbraSeleniumSTAF\conf
+	[copy] Copying 339 files to C:\git\zm-selenium\build\dist\ZimbraSeleniumSTAF\data
+	[echo] Creating selenium-staf package tgz file...
+	[tar] Building tar: C:\git\zm-selenium\build\dist\ZimbraSeleniumSTAF.tgz
 	BUILD SUCCESSFUL
 	Total time: 33 seconds
 
 
 ### Configure the STAF jar
 
-Configure zimbrastaf.jar with STAF
+Configure ZimbraSeleniumSTAF.jar with STAF
 
 - Open C:\STAF\bin\STAF.cfg using a text editor
-- Configure the service by adding "service seleniumm library JSTAF execute /zimbra/zm-selenium/build/dist/lib/zimbrastaf.jar"
+- Configure the service by adding "service seleniumm library JSTAF execute /zimbra/zm-selenium/build/dist/lib/ZimbraSeleniumSTAF.jar"
 - Stop STAF
 - C:\STAF> staf local shutdown shutdown
 - Start STAF
@@ -318,7 +317,7 @@ STAF.cfg example:
 	serviceloader library STAFDSLS
 
 ### Add JSTAF Service
-STAF <client-machine> SERVICE ADD SERVICE SELENIUM LIBRARY JSTAF EXECUTE c:/zimbra/zm-selenium/build/dist/SelNG/jars/zimbrastaf.jar
+STAF <client-machine> SERVICE ADD SERVICE SELENIUM LIBRARY JSTAF EXECUTE c:/zimbra/zm-selenium/build/dist/SelNG/jars/ZimbraSeleniumSTAF.jar
 
 ## Execute the tests
 
@@ -328,7 +327,7 @@ Use STAF commands to run tests.
 - C:\STAF> STAF local SELENIUM HELP
 - Run a suite
 
-	C:\STAF> STAF <client-machine> SELENIUM EXECUTE ROOT c:/zimbra/zm-selenium/build/dist/SelNG JARFILE c:/zimbra/zm-selenium/build/dist/SelNG/jars/zimbraselenium.jar PATTERN projects.ajax.tests GROUP always GROUP sanity CONFIG c:/zimbra/zm-selemium/conf/config.properties HOST <client-machine> LOG c:/zimbra/zm-selemium/test-output/ LOG4j c:/zimbra/zm-selemium/conf/log4j.properties
+	C:\STAF> STAF <client-machine> SELENIUM EXECUTE ROOT c:/zimbra/zm-selenium/build/dist/SelNG JARFILE c:/zimbra/zm-selenium/build/dist/SelNG/jars/ZimbraSelenium.jar PATTERN projects.ajax.tests GROUP always GROUP sanity CONFIG c:/zimbra/zm-selemium/conf/config.properties HOST <client-machine> LOG c:/zimbra/zm-selemium/test-output/ LOG4j c:/zimbra/zm-selemium/conf/log4j.properties
 
 STAF help:
 
@@ -349,7 +348,7 @@ STAF help:
 STAF seleniun execute:
 
 
-	C:\STAF> STAF local SELENIUM EXECUTE ROOT c:/zimbra/zm-selenium/build/dist/SelNG JARFILE c:/zimbra/zm-selenium/build/dist/SelNG/jars/zimbraselenium.jar PATTERN projects.ajax.tests GROUP always GROUP sanity CONFIG c:/zimbra/zm-selemium/conf/config.properties HOST local LOG c:/zimbra/zm-selemium/test-output/ LOG4j c:/zimbra/zm-selemium/conf/log4j.properties
+	C:\STAF> STAF local SELENIUM EXECUTE ROOT c:/zimbra/zm-selenium/build/dist/SelNG JARFILE c:/zimbra/zm-selenium/build/dist/SelNG/jars/ZimbraSelenium.jar PATTERN projects.ajax.tests GROUP always GROUP sanity CONFIG c:/zimbra/zm-selemium/conf/config.properties HOST local LOG c:/zimbra/zm-selemium/test-output/ LOG4j c:/zimbra/zm-selemium/conf/log4j.properties
 	Response
 	---------------
 	Total Tests: 2
